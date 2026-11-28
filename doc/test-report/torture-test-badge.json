@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "label": "Real life SteamLibrary",
-  "message": "1.0.0 · 327.7 GiB · 1% bitrot repaired at both archive edges · PAR2 ✓ · PITR ✓ · Full restore verified ✓ · 2026-09-19",
+  "message": "1.0.1 · 328.2 GiB · 2% fragmented bitrot repaired · PAR2 ✓ · PITR ✓ · Full restore verified ✓ · 2026-11-28",
   "labelColor": "#6f42c1",
   "color": "#2ea043"
 }
