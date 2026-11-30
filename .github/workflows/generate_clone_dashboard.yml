@@ -23,7 +23,7 @@ concurrency:
 
 on:
   schedule:
-    - cron: '21 3 * * 1'  # Every Monday at 03:19 UTC
+    - cron: '21 3 * * 3'  # Every Monday at 03:19 UTC
   workflow_dispatch:
 
 jobs:
