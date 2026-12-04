@@ -161,7 +161,7 @@ jobs:
         run: sudo python3 scripts/anchore_tools.py install --bin-dir /usr/local/bin
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: Test orchestration publisher
         working-directory: orchestration
@@ -271,7 +271,7 @@ jobs:
 
       - name: Upload Grype SARIF to GitHub Security tab
         if: ${{ always() && env.SARIF_FILE != '' && hashFiles(format('source/{0}', env.SARIF_FILE)) != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: source/${{ env.SARIF_FILE }}
           token: ${{ secrets.GITHUB_TOKEN }}
