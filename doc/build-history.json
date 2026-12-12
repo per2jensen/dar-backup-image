@@ -2251,5 +2251,46 @@
       "github_run_id": "47478139164",
       "github_run_url": "https://github.com/per2jensen/dar-backup-image/actions/runs/47478139164"
     }
+  },
+  {
+    "dar_backup_version": "1.1.12",
+    "dar_version": "2.7.21",
+    "build_number": 68,
+    "tag": "1.0.1-2",
+    "base_image": "ubuntu:24.04",
+    "base_image_digest": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+    "git_revision": "b0aabc4da453a7bf3d3692d7ff9e21c2c669b6d2",
+    "created": "2026-12-12T04:31:29Z",
+    "dockerhub_tag_url": "https://hub.docker.com/layers/per2jensen/dar-backup/1.0.1-2/images/sha256:181fb09924e2b3441deeed75f46a21e40ebb32863eebb2a477cddd81f54e7ae4",
+    "digest": "sha256:181fb09924e2b3441deeed75f46a21e40ebb32863eebb2a477cddd81f54e7ae4",
+    "image_id": "sha256:edda1e76a31c692defb6dd0984571ee8fe4161af12871031157f49726d9b9e3e",
+    "grype_scan": {
+      "file": "grype-dar-backup-1.0.1-2-2026-12-12T04-24-38Z.sarif",
+      "total": 265,
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 237,
+        "low": 28,
+        "negligible": 0,
+        "warning": 0,
+        "note": 0,
+        "info": 0,
+        "unknown": 0
+      }
+    },
+    "sbom": {
+      "file": "doc/sbom/sbom-dar-backup-1.0.1-2-2026-12-12T04-24-38Z.cyclonedx.json",
+      "release_asset_url": "no release asset - scheduled image refresh"
+    },
+    "cosign": {
+      "signed": true,
+      "image_digest": "per2jensen/dar-backup@sha256:181fb09924e2b3441deeed75f46a21e40ebb32863eebb2a477cddd81f54e7ae4"
+    },
+    "build": {
+      "runner": "Linux-X64",
+      "github_run_id": "48930536366",
+      "github_run_url": "https://github.com/per2jensen/dar-backup-image/actions/runs/48930536366"
+    }
   }
 ]
