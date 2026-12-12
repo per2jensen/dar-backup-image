@@ -33,7 +33,7 @@ ENV DEBIAN_FRONTEND=noninteractive PATH="/opt/venv/bin:$PATH" DAR_DIR=/usr/local
 # context is empty for PyPI builds and is mounted read-only for local builds.
 RUN --mount=type=bind,from=dar_backup_dist,target=/tmp/dar-backup-dist,ro \
     set -eu; \
-    apt-get update && apt-get install -y --no-install-recommends \
+    apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
       python3 python3-venv python3-pip gettext-base ca-certificates tzdata file gnupg \
       build-essential autoconf automake libtool pkg-config binutils \
       libkrb5-dev libgcrypt-dev libgpgme-dev libext2fs-dev libthreadar-dev \

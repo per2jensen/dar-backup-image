@@ -12,6 +12,10 @@ https://github.com/per2jensen/dar-backup-image/blob/main/LICENSE
 
 # dar-backup-image Changelog
 
+## 1.0.2 2026-12-12
+
+- Upgrade Grype to v0.122.1 and add "apt-get upgrade -y" to docker builder step
+
 ## 1.0.1 2026-11-28
 
 ### Added
