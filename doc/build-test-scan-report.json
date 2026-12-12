@@ -5093,5 +5093,60 @@
     },
     "timestamp": "2026-11-30T16:31:36Z",
     "workflow_name": "CI — build, test, scan"
+  },
+  {
+    "actor": "per2jensen",
+    "branch": "refs/heads/main",
+    "git_commit": "60e81e48c894e5cedf576ea887044dcf02719b4a",
+    "run_id": "48976671425",
+    "run_url": "https://github.com/per2jensen/dar-backup-image/actions/runs/48976671425",
+    "summary": {
+      "backup_restore_compare": {
+        "overall_status": "success",
+        "phases": {
+          "DIFF": {
+            "diff_lines": 0,
+            "notes": "Restore matches source",
+            "status": "ok"
+          },
+          "FULL": {
+            "diff_lines": 0,
+            "notes": "Restore matches source",
+            "status": "ok"
+          },
+          "INCR": {
+            "diff_lines": 0,
+            "notes": "Restore matches source",
+            "status": "ok"
+          }
+        }
+      },
+      "sbom_vuln_scan": {
+        "components": 5173,
+        "image": "ghcr.io/per2jensen/dar-backup:ci-60e81e48c894e5cedf576ea887044dcf02719b4a",
+        "reason": null,
+        "status": "complete",
+        "vulnerabilities": {
+          "by_severity": {
+            "critical": 0,
+            "high": 0,
+            "low": 25,
+            "medium": 250,
+            "negligible": 3,
+            "unknown": 0
+          },
+          "total": 278
+        }
+      },
+      "test": {
+        "failed": null,
+        "pass_rate": "98.8",
+        "passed": 490,
+        "skipped": 6,
+        "total": 496
+      }
+    },
+    "timestamp": "2026-12-12T13:01:18Z",
+    "workflow_name": "CI — build, test, scan"
   }
 ]
