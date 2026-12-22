@@ -12,17 +12,30 @@ https://github.com/per2jensen/dar-backup-image/blob/main/LICENSE
 
 # dar-backup-image Changelog
 
-## 1.0.2 2026-12-12
+## 1.0.3 - not released
+
+### Changed
+
+- dar-backup is now at version 1.1.13
+
+### Fixed
+
+- update README release-version examples only within explicit marker blocks,
+  leaving historical, generic, and generated version references unchanged
+
+## 1.0.2 - 2026-12-12
 
 - Upgrade Grype to v0.122.1 and add "apt-get upgrade -y" to docker builder step
 
-## 1.0.1 2026-11-28
+## 1.0.1 - 2026-11-28
 
 ### Added
 
-- require every large-scale FULL, DIFF, and INCR backup to restore and compare
-  a three-percent file sample and verified files spanning every data-bearing
-  DAR slice, with explicit structured result evidence
+- require each large-scale-test FULL, DIFF, and INCR backup to run a restore test
+  covering a 3% sample of eligible files, capped at 1,000, plus additional
+  files as needed so every data-bearing DAR slice is extracted and
+  content-verified, with explicit structured restore-test evidence recorded in
+  the JSONL result
 
 ## Changed
 
