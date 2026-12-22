@@ -142,6 +142,7 @@ The image contains man pages for `dar` and `par2` which make the image self-docu
   - [Description](#description)
   - [Directory Layout and Permissions](#directory-layout-and-permissions)
     - [How Directory Overrides Work](#how-directory-overrides-work)
+    - [FUSE-backed Source Directories](#fuse-backed-source-directories)
     - [UID and GID Behavior](#uid-and-gid-behavior)
     - [Recommended Directory Layouts](#recommended-directory-layouts)
       - [Personal (All Under Your Home Directory)](#personal-all-under-your-home-directory)
@@ -184,7 +185,6 @@ The image contains man pages for `dar` and `par2` which make the image self-docu
     - [Releasing a New Version](#releasing-a-new-version)
     - [Recommended Release Workflow](#recommended-release-workflow)
   - [Roadmap](#roadmap)
-    - [Version 1.0](#version-10)
     - [Version 1.1](#version-11)
     - [Version 1.2](#version-12)
     - [Other tasks](#other-tasks)
@@ -207,9 +207,10 @@ For a backup intended to survive many years, preserve the image **as data**, not
 
 A typical workflow is:
 
+<!-- BEGIN RELEASE VERSION EXAMPLE -->
 ```bash
 # Pin a released image
-VERSION=0.5.27
+VERSION=1.0.2
 IMAGE=per2jensen/dar-backup:${VERSION}
 
 # Pull the exact version
@@ -218,13 +219,17 @@ docker pull "$IMAGE"
 # Save it as a portable compressed artifact
 docker save "$IMAGE" | gzip > "dar-backup-image-${VERSION}.tar.gz"
 ```
+<!-- END RELEASE VERSION EXAMPLE -->
 
 Years later, on a machine with a compatible container runtime:
 
+<!-- BEGIN RELEASE VERSION EXAMPLE -->
 ```bash
-gunzip -c dar-backup-image-0.5.27.tar.gz | docker load
-docker run --rm --entrypoint dar per2jensen/dar-backup:0.5.27 --version
+VERSION=1.0.2
+gunzip -c dar-backup-image-${VERSION}.tar.gz | docker load
+docker run --rm --entrypoint dar per2jensen/dar-backup:${VERSION} --version
 ```
+<!-- END RELEASE VERSION EXAMPLE -->
 
 The supplied [`scripts/save-dar-backup-image.sh`](scripts/save-dar-backup-image.sh)
 automates the pull and `docker save` operation. It is intended for cron or a
@@ -303,7 +308,7 @@ To view the embedded `dar` version:
 docker run -it --entrypoint /usr/local/bin/dar dar-backup:<tag> --version
 ```
 
-Expected (abridged) output for tag `0.5.16`, confirming core capabilities:
+Expected (abridged) output confirming core capabilities is something like:
 
 ```bash
  dar version 2.7.19, Copyright (C) 2002-2025 Denis Corbin
@@ -657,7 +662,7 @@ Weekly refreshes then pause while that RC is the newest build-history record.
 Operators who require stable-only deployments must pin a stable version or digest
 instead of following `:latest` during an RC window.
 
-For **long-term recovery**, do not preserve only the `:latest` reference. Save a specific versioned image, for example `:0.5.27`, as a Docker/OCI archive alongside the backup set. A mutable registry tag is a locator; the saved image is the recovery artifact.
+For **long-term recovery**, do not preserve only the `:latest` reference. Save a specific versioned image, for example `:1.0.2`, as a Docker/OCI archive alongside the backup set. A mutable registry tag is a locator; the saved image is the recovery artifact.
 
 ### Weekly image refresh
 
@@ -676,7 +681,7 @@ each refresh:
 - Scans with [Grype](https://github.com/anchore/grype), **the refresh is aborted if any High or Critical vulnerability is found**
 - Signs the image with [cosign](https://github.com/sigstore/cosign) keyless signing and records the entry in the [Rekor](https://github.com/sigstore/rekor) transparency log
 - Attaches a signed CycloneDX SBOM attestation
-- Publishes as both `:latest` and a versioned refresh tag (e.g. `:0.5.22-1`, `:0.5.22-2`)
+- Publishes as both `:latest` and a versioned refresh tag (e.g. `:1.0.2-1`, `:1.0.2-2`)
 - Atomically publishes the build-history commit and its annotated Git tag; the
   annotation records the immutable application SHA and signed image digest
 - Updates the [cosign badge](https://github.com/per2jensen/dar-backup-image/blob/main/doc/cosign_badge.json), `failed` means the most recent signing attempt was rejected and rolled back; the previously published `:latest` may remain valid
@@ -744,6 +749,7 @@ testing, and its separate local JSONL history.
 Determine whether you want to build an image yourself or use one from Docker
 Hub. Development-image build instructions are in [dev.md](dev.md).
 
+<!-- BEGIN RELEASE VERSION EXAMPLE -->
 ```bash
 # Use your own locally built image
 export IMAGE=dar-backup:dev
@@ -752,8 +758,10 @@ export IMAGE=dar-backup:dev
 export IMAGE=per2jensen/dar-backup:latest
 
 # Or pin to a specific version
-VERSION=0.5.25.1; export IMAGE=per2jensen/dar-backup:${VERSION}
+VERSION=1.0.2
+export IMAGE=per2jensen/dar-backup:${VERSION}
 ```
+<!-- END RELEASE VERSION EXAMPLE -->
 
 Now run `dar-backup` in the container
 
@@ -984,8 +992,10 @@ Learn what's inside the `dar-backup` image: program versions, build metadata, an
 
 Run the image with different entrypoints to check the bundled versions of `dar-backup`, `dar`, and `par2`:
 
+<!-- BEGIN RELEASE VERSION EXAMPLE -->
 ```bash
-VERSION=0.5.25.1; IMAGE=per2jensen/dar-backup:${VERSION}
+VERSION=1.0.2
+IMAGE="per2jensen/dar-backup:${VERSION}"
 
 # dar-backup version
 docker run --rm --entrypoint "dar-backup" "$IMAGE" -v
@@ -1000,6 +1010,7 @@ docker run --rm --entrypoint par2 "$IMAGE" --version
 docker run --rm --entrypoint "" "$IMAGE" \
   bash -c "dar-backup -v; dar --version; par2 --version"
 ```
+<!-- END RELEASE VERSION EXAMPLE -->
 
 ### 2. Inspect Image Labels
 
@@ -1040,11 +1051,14 @@ Although `dar-backup` is the primary CLI inside the container, you can also run 
 
 Here's a minimal example of how to use dar directly:
 
+<!-- BEGIN RELEASE VERSION EXAMPLE -->
 ```bash
+export VERSION=1.0.2
+export IMAGE="per2jensen/dar-backup:${VERSION}"
+
 export DATA_DIR=/tmp/test-data
 export BACKUP_DIR=/tmp/test-backups
-export VERSION=0.5.25.1
-export IMAGE=per2jensen/dar-backup:${VERSION}
+
 mkdir -p "$DATA_DIR" "$BACKUP_DIR"
 touch "$DATA_DIR/TEST.txt"
 
@@ -1054,6 +1068,7 @@ docker run --rm \
   --entrypoint dar \
   "$IMAGE" -c /backups/myarchive -R /data
 ```
+<!-- END RELEASE VERSION EXAMPLE -->
 
 Example output
 
@@ -1087,7 +1102,11 @@ This shows that even without dar-backup, you can still invoke dar manually, help
 These are arguments to the image's default `dar-backup` entrypoint. Supply the
 same mounts and UID/GID settings used for backups:
 
+<!-- BEGIN RELEASE VERSION EXAMPLE -->
 ```bash
+VERSION=1.0.2
+IMAGE="per2jensen/dar-backup:${VERSION}"
+
 RUNTIME_ARGS=(
   -e RUN_AS_UID="$(id -u)"
   -e RUN_AS_GID="$(id -g)"
@@ -1097,6 +1116,7 @@ RUNTIME_ARGS=(
   -v "$BACKUP_D_DIR":/backup.d
 )
 ```
+<!-- END RELEASE VERSION EXAMPLE -->
 
 ### Full backup
 
@@ -1143,9 +1163,12 @@ instructions, including how to install `dar-backup` from a local wheel.
 
 After publishing a release, test the exact image on Docker Hub (ignoring local builds):
 
+<!-- BEGIN RELEASE VERSION EXAMPLE -->
 ```bash
-make IMAGE=per2jensen/dar-backup:0.5.15 test-pulled
+VERSION=1.0.2
+make IMAGE=per2jensen/dar-backup:${VERSION} test-pulled
 ```
+<!-- END RELEASE VERSION EXAMPLE -->
 
 This:
 
@@ -1236,11 +1259,6 @@ make IMAGE=per2jensen/dar-backup:x.y.z test-pulled
 ```
 
 ## Roadmap
-
-### Version 1.0
-
-`1.0.0-rc2` is the final planned release candidate. Version `1.0.0` will follow
-after RC2 passes the complete release-candidate acceptance gate.
 
 ### Version 1.1
 
