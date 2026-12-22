@@ -28,7 +28,7 @@ https://github.com/per2jensen/dar-backup-image
 # Required repository workflow
 
 At the start of every task in this repository, read and follow
-`.agents/skills/dar-backup-changes/SKILL.md` before making changes.
+`.agents/skills/dar-backup-image-changes/SKILL.md` before making changes.
 Do not skip its plan-approval requirements.
 
 ## Git & Version Control
