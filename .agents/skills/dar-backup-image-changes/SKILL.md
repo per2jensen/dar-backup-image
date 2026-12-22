@@ -1,11 +1,5 @@
----
-name: dar-backup-image-changes
-description: Use for every task in any checkout or worktree of the dar-backup-image repository, including implementation, tests, documentation, and changelog updates. Skip it for unrelated repositories.
----
-
 <!--
 SPDX-FileCopyrightText: 2025-2026 Per Jensen
-
 SPDX-License-Identifier: GPL-3.0-or-later
 
 This file is part of dar-backup-image:
@@ -14,6 +8,11 @@ https://github.com/per2jensen/dar-backup-image
 License terms and warranty disclaimer:
 https://github.com/per2jensen/dar-backup-image/blob/main/LICENSE
 -->
+
+---
+name: dar-backup-image-changes
+description: Use for every task in any checkout or worktree of the dar-backup-image repository, including implementation, tests, documentation, and changelog updates. Skip it for unrelated repositories.
+---
 
 1. Get a request from the user owning the local repo.
 2. Discuss the request to understand it and gather requirements.
