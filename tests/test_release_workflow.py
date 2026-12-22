@@ -155,6 +155,24 @@ def test_release_housekeeping_uses_atomic_source_tag_transaction() -> None:
     assert '        "${source_sha}"' in helper
 
 
+def test_release_workflow_updates_only_marked_readme_version_examples() -> None:
+    """Release housekeeping delegates version updates to the marker-aware CLI.
+
+    Returns:
+        None.
+    """
+    workflow = RELEASE_WORKFLOW.read_text(encoding="utf-8")
+    makefile = MAKEFILE.read_text(encoding="utf-8")
+    updater = "scripts/update_readme_version_examples.py"
+
+    assert updater in workflow
+    assert '--version "${FINAL_VERSION}"' in workflow
+    assert "s/VERSION=[0-9]" not in workflow
+    assert updater in makefile
+    assert '--version "$(FINAL_VERSION)"' in makefile
+    assert "s/VERSION=[0-9]" not in makefile
+
+
 def test_github_release_finalizer_requires_all_assets() -> None:
     """Normal and recovery release creation share strict asset handling."""
     release = RELEASE_WORKFLOW.read_text(encoding="utf-8")

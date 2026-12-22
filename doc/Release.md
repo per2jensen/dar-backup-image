@@ -103,6 +103,15 @@ python3 scripts/update_readme_releases.py
 python3 scripts/update_readme_releases.py --check
 ```
 
+The README's release-version examples are updated separately. Only standalone
+`VERSION=` assignments between `BEGIN RELEASE VERSION EXAMPLE` and
+`END RELEASE VERSION EXAMPLE` markers are rewritten:
+
+```bash
+python3 scripts/update_readme_version_examples.py --version 1.2.3
+python3 scripts/update_readme_version_examples.py --version 1.2.3 --check
+```
+
 > **Note:** Do NOT manually create the git tag before triggering the workflow —
 > the workflow creates it at the right moment after all steps have succeeded.
 

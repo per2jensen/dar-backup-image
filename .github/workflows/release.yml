@@ -392,8 +392,12 @@ jobs:
           python3 scripts/update_readme_releases.py
           python3 scripts/update_readme_releases.py --check
 
-          echo "🔄 Updating version examples in README.md to VERSION=${FINAL_VERSION}"
-          sed -i -E "s/VERSION=[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+)?;/VERSION=${FINAL_VERSION};/" README.md
+          echo "🔄 Updating marked version examples in README.md to VERSION=${FINAL_VERSION}"
+          python3 scripts/update_readme_version_examples.py \
+            --version "${FINAL_VERSION}"
+          python3 scripts/update_readme_version_examples.py \
+            --version "${FINAL_VERSION}" \
+            --check
           #  scripts/git_commit_if_changed.sh README.md "README: patched build table and version# in examples for ${{ env.FINAL_VERSION }}"
 
           python3 scripts/update_pages.py
